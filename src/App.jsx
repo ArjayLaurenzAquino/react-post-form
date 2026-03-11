@@ -17,6 +17,7 @@ function App() {
      setBody(e.target.value)
    }*/
 
+  const [publicF, setPublicF] = useState(false)
   const [post, setPost] = useState({
 
     author: "",
@@ -33,16 +34,30 @@ function App() {
     setPost(newPost)
 
   }
+  function status(e) {
+    let checked = e.target.checked
+    if (checked) {
+      setPublicF(true)
+    } else {
+      setPublicF(false)
+    }
+  }
+
+
 
   return (
 
-    <div>
-      <form>
-        <input type="string" placeholder="Author" name="author" value={post.author} onChange={formControl} />
-        <input type="string" placeholder="Title" name="title" value={post.title} onChange={formControl} />
-        <input type="string" placeholder="Body" name="body" value={post.body} onChange={formControl} />
-        <input type="boolean" placeholder="Public" name="publicF" value={post.publicF} onChange={formControl} />
-      </form>
+    <div className='boxed'>
+      <div className='formBox'>
+        <form>
+          <input type="string" placeholder="Autore" id="name" name="author" value={post.author} onChange={formControl} />
+          <input type="string" placeholder="Titolo" id="title" name="title" value={post.title} onChange={formControl} />
+          <br />
+          <input type="string" placeholder="Scrivi qui" name="body" value={post.body} onChange={formControl} />
+          <input type="checkbox" name="public" id='public' onChange={status} />
+          <label htmlFor="public">{publicF ? "Pubblico" : "Bozza"}</label>
+        </form>
+      </div>
     </div>
 
   )
