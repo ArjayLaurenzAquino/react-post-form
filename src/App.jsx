@@ -35,6 +35,7 @@ function App() {
 
   }
   function status(e) {
+
     let checked = e.target.checked
     if (checked) {
       setPublicF(true)
